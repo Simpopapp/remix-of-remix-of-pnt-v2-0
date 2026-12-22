@@ -57,7 +57,9 @@
 - [x] `build:data` determinístico, testes verdes e build sem erros
 - [x] 7 rotas navegáveis sem erro de console e varredura de segredo em `src/`
 - **Gates:** build OK ✓ · 15 testes verdes ✓ · 7 rotas limpas, zero erro de console ✓ · zero segredo em `src/` ✓ · mobile 390px sem transbordo de página ✓ · roadmap com todos os gates marcados ✓
+- [x] Remix 2026-12-22: `build:data` estava quebrado. O gerador lia `recon/requests.log`, um `*.log` ignorado pelo git que não sobrevive ao remix, então `src/data/` ficou órfão da sua única fonte. A transcrição das 250 requisições foi regravada como artefato versionado em `recon/results/requests.jsonl`, o gerador passou a preferi-la (com fallback ao log original) e o script `build:data` foi ligado no `package.json`.
+- **Gates do remix:** `bun run build:data` verde ✓ · 348 endpoints / 383 callsites / 10 hosts / 140 rotas / 250 requisições / 29 rotas iniciais / 11 sondas / 2 achados ✓ · saída idêntica ao `src/data/` exceto o carimbo `geradoEmUtc` e a linha de fonte ✓ · 15 testes verdes ✓ · 7 rotas com conteúdo e zero erro de console ✓
 
 ---
 
-**Próximo remix:** nenhum — o roadmap cabe inteiro neste.
+**Próximo remix:** N=1 concluído e re-verificado neste remix. O vigente passa a ser `project2.md`, ainda inexistente — coletar seu conteúdo com o usuário antes de planejar os outros dois pilares.

@@ -1,5 +1,5 @@
 // AUTO-GERADO por scripts/build-pentest-data.ts — não editar à mão.
-// Fonte no acervo: recon/requests.log
+// Fonte no acervo: recon/results/requests.jsonl
 
 import type { RequestLog } from "./types";
 

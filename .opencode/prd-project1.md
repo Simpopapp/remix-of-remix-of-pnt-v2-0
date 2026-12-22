@@ -122,6 +122,7 @@ Conclusão: **477 dos 543 arquivos são evidência bruta** e só 66 carregam an�
 | D10 | Sem backend, sem banco, sem autenticação | O acervo é estático e o uso é local e privado. Adicionar Lovable Cloud seria complexidade sem função |
 | D11 | Filtros da superfície em estado local (`useState`/`useMemo`), não em URL | 348 linhas cabem em filtro client-side instantâneo; não há necessidade de shareability de estado |
 | D12 | Testes unitários sobre a camada de dados e as regras de classificação | É onde um erro muda o significado de um achado. Renderização não é testada |
+| D13 | A fonte canônica das 250 requisições é `recon/results/requests.jsonl`, artefato versionado do acervo; `recon/requests.log` passa a ser fallback opcional | O `*.log` original é ignorado pelo git (D2) e por isso não sobrevive a um remix: o gerador quebrava e `src/data/` ficava órfão da sua única fonte. A transcrição em `recon/results/` devolve auto-suficiência ao acervo sem expor evidência bruta — são URLs, status, hashes e caminhos de evidência, nunca corpos nem credenciais |
 
 ---
 
@@ -155,13 +156,13 @@ Regra de navegação: a barra lateral está presente em todas as rotas; a ordem 
 | `src/data/callsites.ts` | `api_callsites.json` | 383 registros; `snippet` truncado a 160 caracteres com elipse; `extra_args` descartado |
 | `src/data/hosts.ts` | `api_hosts.csv` | 10 registros; `autorizado` derivado de `situacao_escopo` conter "API vinculada" |
 | `src/data/frontend-routes.ts` | `frontend_routes.csv` | 140 registros |
-| `src/data/requests.ts` | `recon/requests.log` | 250 registros; campos ausentes normalizados para `null` |
+| `src/data/requests.ts` | `recon/results/requests.jsonl` (fallback: `recon/requests.log`) | 250 registros; campos ausentes normalizados para `null` |
 | `src/data/initial-routes.ts` | `scope/rotas_iniciais.csv` | 29 registros |
 | `src/data/campaign.ts` | `active_sem_conta_*.json`, `validacao_sem_conta_estatica.json`, `dry_run_plan.json`, `gate_sem_conta.yaml`, `gate_state.yaml` | Estrutura única com execução, validação, plano autenticado e os dois gates |
 | `src/data/scope.ts` | `roe_scope.yaml` | Objeto tipado com engajamento, janela, taxa, contas, objetivos, proibições, comunicação, entregável |
 | `src/data/data-map.ts` | `scope/mapa_dados.md` | D-001/D-002 como registros tipados + regras de segregação |
 
-O script é idempotente: re-executar produz bytes idênticos.
+O script é idempotente: re-executar produz bytes idênticos, exceto pelo carimbo `geradoEmUtc` em `summary.ts`.
 
 ### 4.2 Tipos centrais
 
